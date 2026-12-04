@@ -165,3 +165,9 @@
   box.querySelector('.hexpick__reset').addEventListener('click', () => { inp.value = ''; paint('FF16AF', 'actual: #FF16AF'); secs.forEach(s => { s.style.removeProperty('--fxbg'); s.style.removeProperty('--fxfg'); }); });
   paint('FF16AF', 'actual: #FF16AF'); secs.forEach(s => { s.style.removeProperty('--fxbg'); s.style.removeProperty('--fxfg'); });
 })();
+
+// vídeos partidos en dos trozos (GitHub no deja subir desde la web archivos tan pesados): al acabar uno sigue el otro, en bucle
+document.querySelectorAll('video[data-parts]').forEach(v => {
+  const parts = v.dataset.parts.split(','); let i = 0;
+  v.addEventListener('ended', () => { i = (i + 1) % parts.length; v.src = parts[i]; v.play().catch(() => {}); });
+});
