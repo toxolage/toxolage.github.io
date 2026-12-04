@@ -2,7 +2,7 @@
 <html lang="es" class="is-loading">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#F4F4F4">
 <title>Toxo Lage · Estrategia y diseño de marcas</title>
 <meta name="description" content="Toxo Lage. Estrategia, diseño de marcas y dirección creativa.">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -214,7 +214,9 @@
 <!-- rebobinado VHS al volver arriba -->
 <div class="rewind" aria-hidden="true"><div class="rewind__lines"></div><p class="pixel rewind__txt">◀◀ REBOBINANDO</p><div class="rewind__bar"><i></i></div><p class="pixel rewind__tc">00:00:00</p></div>
 
-<script type="module" src="https://cdn.jsdelivr.net/npm/img-auto-parallax@0.3.1/define/+esm"></script>
+<script>/* el efecto de profundidad (WebGPU) solo en ordenador: en móvil, la foto tal cual (más fluido al hacer scroll) */
+if (matchMedia("(pointer:coarse)").matches) document.querySelectorAll("img-auto-parallax").forEach(e => { const i = new Image(); i.src = e.getAttribute("src"); i.alt = e.getAttribute("alt") || ""; i.decoding = "async"; i.style.cssText = "width:100%;height:100%;object-fit:cover;display:block"; e.appendChild(i); });
+else { const s = document.createElement("script"); s.type = "module"; s.src = "https://cdn.jsdelivr.net/npm/img-auto-parallax@0.3.1/define/+esm"; document.head.appendChild(s); }</script>
 <!-- CARTA DE RECOMENDACIÓN: sobre que se abre en la misma página -->
 <div class="carta" id="carta" role="dialog" aria-modal="true" aria-label="Carta de recomendación" hidden>
   <div class="carta__bg"></div>
