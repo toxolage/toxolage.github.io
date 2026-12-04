@@ -26,7 +26,8 @@
   // vídeos: todos en marcha cuando se ven; si el navegador los pausa, se vuelven a lanzar
   const vids = [...document.querySelectorAll('video:not([data-manual])')];
   vids.forEach(v => { v.muted = true; v.setAttribute('muted', ''); });
-  const io = new IntersectionObserver(es => es.forEach(e => { e.target._vis = e.isIntersecting; e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .05, rootMargin: '400px 0px' });
+  const coarse = matchMedia('(pointer:coarse)').matches; // en móvil los vídeos arrancan al entrar en pantalla (no 400 px antes) y tras un instante, para no decodificar varios a la vez con un scroll rápido
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v._vis = e.isIntersecting; clearTimeout(v._t); if (e.isIntersecting) v._t = setTimeout(() => v._vis && v.play().catch(() => {}), coarse ? 180 : 0); else v.pause(); }), { threshold: .05, rootMargin: coarse ? '0px' : '400px 0px' });
   vids.forEach(v => { io.observe(v); v.addEventListener('pause', () => { if (v._vis) setTimeout(() => v.play().catch(() => {}), 200); }); });
   addEventListener('pointerdown', () => vids.forEach(v => v._vis && v.play().catch(() => {})), { once: true });
 
