@@ -107,8 +107,11 @@
 (() => {
   const html = document.documentElement;
   const done = () => html.classList.remove('is-loading');
-  if (document.readyState === 'complete') setTimeout(done, 300); else addEventListener('load', () => setTimeout(done, 300));
-  setTimeout(done, 6000); // por si algún vídeo tarda: nunca se queda bloqueada
+  // se quita en cuanto la página y las fuentes están listas (no espera a todas las fotos, que siguen cargando al bajar)
+  const ready = () => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 800))]).then(() => setTimeout(done, 150));
+  if (document.readyState !== 'loading') ready(); else document.addEventListener('DOMContentLoaded', ready);
+  addEventListener('load', done);
+  setTimeout(done, 2500); // tope: nunca se queda bloqueada
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a) return;
     const href = a.getAttribute('href');
