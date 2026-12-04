@@ -377,4 +377,5 @@
 
 /* pie de proyecto: "¿Hablamos?" y "volver arriba" a la misma altura y centrados entre sí */
 .more__foot{align-items:center}
-.more__foot > a{margin:0!important;min-height:56px;display:inline-flex;align-items:center;box-sizing:border-box}
+.more__foot > a{margin:0!important;min-height:62px;display:inline-flex;align-items:center;box-sizing:border-box}
+@media (max-width:600px){.more__foot{flex-wrap:nowrap;gap:10px}.more__foot > a{min-height:52px;white-space:nowrap}.more__foot .btn-sel{font-size:19px;padding:0 14px}.more__foot .to-top{font-size:13px;padding:0 12px}}
