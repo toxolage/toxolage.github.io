@@ -374,3 +374,7 @@
 .pj-duo--tight{padding:5vh var(--g) 7vh;align-items:center}
 .pj-duo--tight .pj-img--low{margin-top:0;transform:translateY(-3vh)}
 @media (max-width:860px){.pj-duo--tight .pj-img--low{transform:none}}
+
+/* pie de proyecto: "¿Hablamos?" y "volver arriba" a la misma altura y centrados entre sí */
+.more__foot{align-items:center}
+.more__foot > a{margin:0!important;min-height:56px;display:inline-flex;align-items:center;box-sizing:border-box}
