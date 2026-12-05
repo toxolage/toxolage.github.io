@@ -85,9 +85,10 @@
   // al girar la tablet, Safari avisa antes de recolocar la página: se vuelve a medir un poco después para no dejar huecos
   const relayout = () => { sizeHz(); onScroll(); };
   let later = [];
-  const onResize = () => { relayout(); later.forEach(clearTimeout); later = [150, 400, 900].map(ms => setTimeout(relayout, ms)); };
+  const onResize = () => { relayout(); later.forEach(clearTimeout); later = [150, 400, 900, 1500].map(ms => setTimeout(relayout, ms)); };
   addEventListener('resize', onResize);
   addEventListener('orientationchange', onResize);
+  try { matchMedia('(orientation:portrait)').addEventListener('change', onResize); } catch (e) {}
   if (hz && window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(relayout)); [...track.children].forEach(c => ro.observe(c)); }
   addEventListener('load', relayout);
   sizeHz(); onScroll();

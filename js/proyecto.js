@@ -128,8 +128,8 @@
   };
   // al girar la tablet, Safari avisa antes de recolocar la página: se vuelve a medir un poco después para no dejar huecos
   let later = [];
-  const onResize = () => { size(); later.forEach(clearTimeout); later = [150, 400, 900].map(ms => setTimeout(size, ms)); };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', onResize); addEventListener('orientationchange', onResize); mq.addEventListener('change', size);
+  const onResize = () => { size(); later.forEach(clearTimeout); later = [150, 400, 900, 1500].map(ms => setTimeout(size, ms)); };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', onResize); addEventListener('orientationchange', onResize); try { matchMedia('(orientation:portrait)').addEventListener('change', onResize); } catch (e) {} mq.addEventListener('change', size);
   if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(size)); [...track.children].forEach(c => ro.observe(c)); }
   addEventListener('load', size); size(); requestAnimationFrame(loop);
 })();
