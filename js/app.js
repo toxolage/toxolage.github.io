@@ -28,6 +28,9 @@
   vids.forEach(v => { v.muted = true; v.setAttribute('muted', ''); });
   const coarse = matchMedia('(pointer:coarse)').matches; // en móvil los vídeos arrancan al entrar en pantalla (no 400 px antes) y tras un instante, para no decodificar varios a la vez con un scroll rápido
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v._vis = e.isIntersecting; clearTimeout(v._t); if (e.isIntersecting) v._t = setTimeout(() => v._vis && v.play().catch(() => {}), coarse ? 180 : 0); else v.pause(); }), { threshold: .05, rootMargin: coarse ? '0px' : '400px 0px' });
+  // un poco antes de que se vean: se pone la imagen de espera y el vídeo empieza a descargarse (sin reproducirse todavía), para que no aparezca un hueco
+  const pre = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target; pre.unobserve(v); if (v.dataset.poster) v.poster = v.dataset.poster; if (v.preload === 'none') v.preload = 'auto'; }), { rootMargin: '900px 0px' });
+  vids.forEach(v => { if (!v.closest('.reel') && v.hasAttribute('src')) pre.observe(v); });
   vids.forEach(v => { io.observe(v); v.addEventListener('pause', () => { if (v._vis) setTimeout(() => v.play().catch(() => {}), 200); }); });
   addEventListener('pointerdown', () => vids.forEach(v => v._vis && v.play().catch(() => {})), { once: true });
 
@@ -116,7 +119,7 @@
   const html = document.documentElement;
   const done = () => html.classList.remove('is-loading');
   // se quita en cuanto la página y las fuentes están listas (no espera a todas las fotos, que siguen cargando al bajar)
-  const ready = () => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 800))]).then(() => setTimeout(done, 150));
+  const ready = () => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]).then(() => setTimeout(done, 150));
   if (document.readyState !== 'loading') ready(); else document.addEventListener('DOMContentLoaded', ready);
   addEventListener('load', done);
   setTimeout(done, 2500); // tope: nunca se queda bloqueada
