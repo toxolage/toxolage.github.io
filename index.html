@@ -8,7 +8,11 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="preload" href="assets/img/cabecera-poster.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/fuentes/Sugo-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fuentes/OpenSauceSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fuentes/AskeyPixel-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/estilo.css?v=3">
 </head>
 <body>
 
@@ -17,7 +21,7 @@
 
 <!-- barra de tareas XP: es el menú de la web -->
 <nav class="taskbar" aria-label="Menú">
-  <a class="taskbar__start" href="#inicio"><img src="assets/kit/LOGOXO.png" alt=""><span>inicio</span></a>
+  <a class="taskbar__start" href="#inicio"><img src="assets/kit/LOGOXO.webp" alt=""><span>inicio</span></a>
   <a class="taskbar__app" href="#proyectos"><i></i>proyectos.exe</a>
   <a class="taskbar__app" href="#sobre-mi"><i></i>sobre_mi.txt</a>
   <a class="taskbar__app" href="#contacto"><i></i>contacto.exe</a>
@@ -27,9 +31,9 @@
 <main>
 <!-- ============ INICIO: el vídeo a pantalla completa y el nombre ============ -->
 <section class="hero" id="inicio">
-  <video class="hero__video" src="assets/video/cabecera.mp4" poster="assets/img/cabecera-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <video class="hero__video" poster="assets/img/cabecera-poster.webp" autoplay muted loop playsinline preload="auto"><source media="(min-width:861px)" src="assets/video/cabecera.mp4" type="video/mp4"><source src="assets/video/cabecera-movil.mp4" type="video/mp4"></video>
   <h1 class="sr-only">Toxo Lage · Estrategia y diseño de marcas · Dirección creativa</h1>
-  <img class="hero__seal" src="assets/kit/LOGOXO.png" alt="Nace do toxo a creatividade">
+  <img class="hero__seal" src="assets/kit/LOGOXO.webp" alt="Nace do toxo a creatividade">
   <a class="hero__down pixel" href="#hola">scroll ↓</a>
 </section>
 
@@ -40,8 +44,8 @@
     <h2>¡HOLA,<br>SOY <span class="hl">TOXO</span><span class="excl">!</span></h2>
   </div>
   <figure class="hola__photo">
-    <img loading="lazy" decoding="async" src="assets/img/canva/0fdbdaf1dd6dd04ef7cf4d0d95d081c5.jpg" alt="Toxo Lage">
-    <img loading="lazy" decoding="async" class="tape tape--tl" src="assets/kit/cinta-02.png" alt="">
+    <img loading="lazy" decoding="async" src="assets/img/canva/0fdbdaf1dd6dd04ef7cf4d0d95d081c5.webp" alt="Toxo Lage">
+    <img loading="lazy" decoding="async" class="tape tape--tl" src="assets/kit/cinta-02.webp" alt="">
     <img class="sticker s-thumb2" src="assets/kit/gesto-pulgar-arriba-sticker.svg" alt="">
   </figure>
   <div class="hola__text">
@@ -67,37 +71,37 @@
 
   <div class="grid">
     <a class="card" href="blodec.html" data-tilt>
-      <div class="card__media"><video src="assets/video/portada_blodec.mp4" muted loop playsinline preload="none"></video></div>
+      <div class="card__media"><video src="assets/video/portada_blodec.mp4" data-poster="assets/video/portada_blodec.webp" muted loop playsinline preload="none"></video></div>
       <div class="card__meta"><span class="card__n pixel">01</span><span class="card__tag">Campaña · Dirección creativa</span></div>
       <h3 class="card__title">The Last of Blodec</h3>
       <p class="card__hook">Si es verdad lo de que no hay dos sin tres, el lanzamiento de la tercera temporada tenía que ser a lo grande.</p>
     </a>
     <a class="card" href="social-makers.html" data-tilt>
-      <div class="card__media"><video src="assets/video/portada_social-makers.mp4" muted loop playsinline preload="none"></video></div>
+      <div class="card__media"><video src="assets/video/portada_social-makers.mp4" data-poster="assets/video/portada_social-makers.webp" muted loop playsinline preload="none"></video></div>
       <div class="card__meta"><span class="card__n pixel">02</span><span class="card__tag">Identidad visual</span></div>
       <h3 class="card__title">Social Makers</h3>
       <p class="card__hook">Diseñar para una iniciativa sin ánimo de lucro no significa hacer algo aburrido.</p>
     </a>
     <a class="card" href="hyliacom.html" data-tilt>
-      <div class="card__media"><video src="assets/video/portada_hyliacom.mp4" muted loop playsinline preload="none"></video></div>
+      <div class="card__media"><video src="assets/video/portada_hyliacom.mp4" data-poster="assets/video/portada_hyliacom.webp" muted loop playsinline preload="none"></video></div>
       <div class="card__meta"><span class="card__n pixel">03</span><span class="card__tag">Estrategia de marca y diseño</span></div>
       <h3 class="card__title">Hyliacom</h3>
       <p class="card__hook">No hay peor sensación que darte cuenta de que tu marca ya no te representa.</p>
     </a>
     <a class="card" href="fucsia.html" data-tilt>
-      <div class="card__media"><video src="assets/video/portada_fucsia.mp4" muted loop playsinline preload="none"></video></div>
+      <div class="card__media"><video src="assets/video/portada_fucsia.mp4" data-poster="assets/video/portada_fucsia.webp" muted loop playsinline preload="none"></video></div>
       <div class="card__meta"><span class="card__n pixel">04</span><span class="card__tag">Identidad visual</span></div>
       <h3 class="card__title">Fucsia Print</h3>
       <p class="card__hook">Cuando un brief llega con dos caminos totalmente diferenciados, ¿qué opción se elige?</p>
     </a>
     <a class="card" href="toxo-creativo.html" data-tilt>
-      <div class="card__media"><video src="assets/video/portada_toxo-creativo.mp4" muted loop playsinline preload="none"></video></div>
+      <div class="card__media"><video src="assets/video/portada_toxo-creativo.mp4" data-poster="assets/video/portada_toxo-creativo.webp" muted loop playsinline preload="none"></video></div>
       <div class="card__meta"><span class="card__n pixel">05</span><span class="card__tag">Creación de contenido</span></div>
       <h3 class="card__title">Toxo Creativo</h3>
       <p class="card__hook">Una de las armas más poderosas para una marca se llama comunidad, pero ¿se puede construir una sin ser una marca?</p>
     </a>
     <a class="card" href="blodec-identidad.html" data-tilt>
-      <div class="card__media"><video src="assets/video/portada_blodec-identidad.mp4" muted loop playsinline preload="none"></video></div>
+      <div class="card__media"><video src="assets/video/portada_blodec-identidad.mp4" data-poster="assets/video/portada_blodec-identidad.webp" muted loop playsinline preload="none"></video></div>
       <div class="card__meta"><span class="card__n pixel">06</span><span class="card__tag">Identidad visual · Naming</span></div>
       <h3 class="card__title">Blodec</h3>
       <p class="card__hook">Cuando un podcast deja de ser solo un podcast, su marca tiene que subir de nivel.</p>
@@ -122,8 +126,8 @@
       </div>
 
       <figure class="piece piece--photo" style="--r:-3deg">
-        <img-auto-parallax src="assets/img/canva/77dec0fa44c425bfa43c7e4a52ae82b8.jpg" alt="Toxo trabajando con el portátil"></img-auto-parallax>
-        <img loading="lazy" decoding="async" class="tape tape--tl" src="assets/kit/cinta-02.png" alt="">
+        <img-auto-parallax src="assets/img/canva/77dec0fa44c425bfa43c7e4a52ae82b8.webp" alt="Toxo trabajando con el portátil"></img-auto-parallax>
+        <img loading="lazy" decoding="async" class="tape tape--tl" src="assets/kit/cinta-02.webp" alt="">
         <figcaption>En el estudio</figcaption>
         <button class="sobre" type="button" aria-haspopup="dialog" aria-controls="carta" aria-label="Abrir la carta de recomendación">
           <span class="sobre__badge pixel">1</span>
@@ -154,8 +158,8 @@
       </div>
 
       <figure class="piece piece--photo piece--team" style="--r:3deg">
-        <img-auto-parallax src="assets/img/canva/22cea1efb2fe7b31fc55b2306f2f5c33.jpg" alt="El equipo de Blodec"></img-auto-parallax>
-        <img loading="lazy" decoding="async" class="tape tape--tr" src="assets/kit/cinta-09.png" alt="">
+        <img-auto-parallax src="assets/img/canva/22cea1efb2fe7b31fc55b2306f2f5c33.webp" alt="El equipo de Blodec"></img-auto-parallax>
+        <img loading="lazy" decoding="async" class="tape tape--tr" src="assets/kit/cinta-09.webp" alt="">
         <figcaption>Con el equipo de Blodec</figcaption>
       </figure>
 
@@ -201,10 +205,10 @@
       <a class="enter" href="mailto:toxolage@gmail.com"><span>Enviar</span><b>↵</b></a>
       <div class="socials"><a href="https://www.instagram.com/toxo.creativo" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@toxocreativo" target="_blank" rel="noopener">TikTok</a><a href="https://www.linkedin.com/in/toxolage" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
-    <img loading="lazy" decoding="async" class="tape tape--tl" src="assets/kit/cinta-11.png" alt="">
+    <img loading="lazy" decoding="async" class="tape tape--tl" src="assets/kit/cinta-11.webp" alt="">
   </div>
   <img class="sticker s-index" src="assets/kit/gesto-indice-sticker.svg" alt="">
-  <img class="sticker s-seal" src="assets/kit/LOGOXO.png" alt="">
+  <img class="sticker s-seal" src="assets/kit/LOGOXO.webp" alt="">
   <a class="to-top pixel" href="#inicio">↑ volver arriba</a>
   <p class="pixel contacto__foot">© 2026 Toxo Creativo · nace do toxo a creatividade</p>
   <p class="credito">Font: Sugo Pro Family by <a href="https://www.zetafonts.com/collection/72" target="_blank" rel="noopener">Zetafonts</a></p>
@@ -215,7 +219,7 @@
 <div class="rewind" aria-hidden="true"><div class="rewind__lines"></div><p class="pixel rewind__txt">◀◀ REBOBINANDO</p><div class="rewind__bar"><i></i></div><p class="pixel rewind__tc">00:00:00</p></div>
 
 <script>/* el efecto de profundidad (WebGPU) solo en ordenador: en móvil, la foto tal cual (más fluido al hacer scroll) */
-if (matchMedia("(pointer:coarse)").matches) document.querySelectorAll("img-auto-parallax").forEach(e => { const i = new Image(); i.src = e.getAttribute("src"); i.alt = e.getAttribute("alt") || ""; i.decoding = "async"; i.style.cssText = "width:100%;height:100%;object-fit:cover;display:block"; e.appendChild(i); });
+if (matchMedia("(pointer:coarse)").matches) document.querySelectorAll("img-auto-parallax").forEach(e => { const i = new Image(); i.loading = "lazy"; i.src = e.getAttribute("src"); i.alt = e.getAttribute("alt") || ""; i.decoding = "async"; i.style.cssText = "width:100%;height:100%;object-fit:cover;display:block"; e.appendChild(i); });
 else { const s = document.createElement("script"); s.type = "module"; s.src = "https://cdn.jsdelivr.net/npm/img-auto-parallax@0.3.1/define/+esm"; document.head.appendChild(s); }</script>
 <!-- CARTA DE RECOMENDACIÓN: sobre que se abre en la misma página -->
 <div class="carta" id="carta" role="dialog" aria-modal="true" aria-label="Carta de recomendación" hidden>
@@ -237,7 +241,7 @@ else { const s = document.createElement("script"); s.type = "module"; s.src = "h
   </div>
 </div>
 
-<script src="js/carta.js"></script>
-<script src="js/app.js"></script>
+<script src="js/carta.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

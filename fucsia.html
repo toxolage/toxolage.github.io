@@ -8,15 +8,18 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/estilo.css">
-<link rel="stylesheet" href="css/proyecto.css">
+<link rel="preload" href="assets/fuentes/Sugo-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fuentes/OpenSauceSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fuentes/AskeyPixel-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/estilo.css?v=3">
+<link rel="stylesheet" href="css/proyecto.css?v=3">
 </head>
 <body class="pj pj--fucsia">
 
 <div class="loader" aria-hidden="true"><img src="assets/kit/cursor-reloj-arena.svg" alt=""><p class="pixel">cargando fucsia.exe…</p></div>
 
 <nav class="taskbar" aria-label="Menú">
-  <a class="taskbar__start" href="index.html"><img src="assets/kit/LOGOXO.png" alt=""><span>inicio</span></a>
+  <a class="taskbar__start" href="index.html"><img src="assets/kit/LOGOXO.webp" alt=""><span>inicio</span></a>
   <a class="taskbar__app" href="index.html#proyectos"><i></i>proyectos.exe</a>
   <a class="taskbar__app on" href="#top"><i></i>fucsia_print.exe</a>
   <a class="taskbar__app" href="index.html#contacto"><i></i>contacto.exe</a>
@@ -38,7 +41,7 @@
 
 <!-- banner animado del proyecto, a todo lo ancho -->
 <section class="pj-banner">
-  <video src="assets/proyectos/fucsia/fucsia_02_banner.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <video src="assets/proyectos/fucsia/fucsia_02_banner.mp4" poster="assets/proyectos/fucsia/fucsia_02_banner-poster.webp" autoplay muted loop playsinline preload="auto"></video>
 </section>
 
 <!-- ============ CONTEXTO ============ -->
@@ -52,8 +55,8 @@
 
 <!-- tres aplicaciones -->
 <section class="pj-trio pj-trio--two">
-  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/camiseta.jpg" alt="Camiseta Factory de Fucsia Print"></figure>
-  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/caja.jpg" alt="Caja de envío con la pegatina de Fucsia Print" style="transform:scale(1.35);transform-origin:78% 52%"></figure>
+  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/camiseta.webp" alt="Camiseta Factory de Fucsia Print"></figure>
+  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/caja.webp" alt="Caja de envío con la pegatina de Fucsia Print" style="transform:scale(1.35);transform-origin:78% 52%"></figure>
 </section>
 
 <!-- ============ EL RETO ============ -->
@@ -68,13 +71,13 @@
 
 <!-- la presentación al cliente, en abanico con la marca en el taller -->
 <section class="fx-collage" aria-label="Presentando la marca de Fucsia Print al cliente">
-  <figure class="fx-ph fx-ph--l"><img src="assets/proyectos/fucsia/taller.jpg" alt="Camiseta Factory en el taller de Fucsia Print" style="object-position:80% 50%" loading="lazy"></figure>
-  <figure class="fx-ph fx-ph--v"><video src="assets/proyectos/fucsia/presentacion.mp4" muted loop playsinline preload="metadata"></video><img loading="lazy" decoding="async" class="fx-tape" src="assets/kit/cinta-05.png" alt="" aria-hidden="true"></figure>
-  <figure class="fx-ph fx-ph--r"><img src="assets/proyectos/fucsia/espalda.jpg" alt="Espalda de la camiseta Factory" style="object-position:22% 50%" loading="lazy"></figure>
+  <figure class="fx-ph fx-ph--l"><img src="assets/proyectos/fucsia/taller.webp" alt="Camiseta Factory en el taller de Fucsia Print" style="object-position:80% 50%" loading="lazy"></figure>
+  <figure class="fx-ph fx-ph--v"><video src="assets/proyectos/fucsia/presentacion.mp4" data-poster="assets/proyectos/fucsia/presentacion-poster.webp" muted loop playsinline preload="none"></video><img loading="lazy" decoding="async" class="fx-tape" src="assets/kit/cinta-05.webp" alt="" aria-hidden="true"></figure>
+  <figure class="fx-ph fx-ph--r"><img src="assets/proyectos/fucsia/espalda.webp" alt="Espalda de la camiseta Factory" style="object-position:22% 50%" loading="lazy"></figure>
 </section>
 
 <!-- el sistema en movimiento -->
-<section class="pj-full pj-full--navy"><video src="assets/proyectos/fucsia/fucsia_06_sistema.mp4" muted loop playsinline preload="none"></video></section>
+<section class="pj-full pj-full--navy"><video src="assets/proyectos/fucsia/fucsia_06_sistema.mp4" data-poster="assets/proyectos/fucsia/fucsia_06_sistema-poster.webp" muted loop playsinline preload="none"></video></section>
 
 <!-- ============ EJECUCIÓN ============ -->
 <section class="pj-text grid-paper fx-exec">
@@ -116,14 +119,14 @@
 
 <!-- mosaico de la marca aplicada -->
 <section class="pj-mosaic">
-  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/morthix.jpg" alt="Tipografía Morthix"></figure>
-  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/factory.jpg" alt="Cartel Creative Factory"></figure>
-  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/colores.jpg" alt="Colores de la marca"></figure>
-  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/muro.jpg" alt="Muro PRINT"></figure>
+  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/morthix.webp" alt="Tipografía Morthix"></figure>
+  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/factory.webp" alt="Cartel Creative Factory"></figure>
+  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/colores.webp" alt="Colores de la marca"></figure>
+  <figure class="pj-img" data-tilt><img loading="lazy" decoding="async" src="assets/proyectos/fucsia/muro.webp" alt="Muro PRINT"></figure>
 </section>
 
 <!-- la paleta en movimiento -->
-<section class="pj-full"><video src="assets/proyectos/fucsia/fucsia_09_paleta.mp4" muted loop playsinline preload="none"></video></section>
+<section class="pj-full"><video src="assets/proyectos/fucsia/fucsia_09_paleta.mp4" data-poster="assets/proyectos/fucsia/fucsia_09_paleta-poster.webp" muted loop playsinline preload="none"></video></section>
 
 <!-- ============ ¿CON GANAS DE MÁS? ============ -->
 <section class="more">
@@ -141,7 +144,7 @@
 
 <div class="rewind" aria-hidden="true"><div class="rewind__lines"></div><p class="pixel rewind__txt">◀◀ REBOBINANDO</p><div class="rewind__bar"><i></i></div><p class="pixel rewind__tc">00:00:00</p></div>
 
-<script src="js/app.js"></script>
-<script src="js/proyecto.js"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/proyecto.js?v=3"></script>
 </body>
 </html>
