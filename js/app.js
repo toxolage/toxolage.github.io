@@ -30,22 +30,35 @@
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v._vis = e.isIntersecting; clearTimeout(v._t); if (e.isIntersecting) v._t = setTimeout(() => v._vis && v.play().catch(() => {}), coarse ? 180 : 0); else v.pause(); }), { threshold: .05, rootMargin: coarse ? '0px' : '400px 0px' });
   // un poco antes de que se vean: se pone la imagen de espera y el vídeo empieza a descargarse (sin reproducirse todavía), para que no aparezca un hueco
   const warm = v => { if (v._warm) return; v._warm = 1; if (v.dataset.poster) v.poster = v.dataset.poster; if (v.preload === 'none') v.preload = 'auto'; };
-  const pre = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pre.unobserve(e.target); warm(e.target); }), { rootMargin: '900px 0px' });
-  vids.forEach(v => { if (!v.closest('.reel') && v.hasAttribute('src')) pre.observe(v); });
-  // home: en cuanto la cabecera se mueve (o al primer scroll), se van descargando las portadas de los proyectos: primero la primera fila y luego el resto de una en una
-  const cards = vids.filter(v => v.closest('.card__media')), hero = document.querySelector('.hero__video');
-  if (cards.length) {
-    const ready = v => new Promise(r => { if (v.readyState >= 4) return r(); v.addEventListener('canplaythrough', r, { once: true }); setTimeout(r, 4000); });
-    let go = false;
-    const start = async () => {
-      if (go) return; go = true;
-      const n = coarse ? 2 : 3, first = cards.slice(0, n); first.forEach(warm); await Promise.all(first.map(ready));
-      for (const v of cards.slice(n)) { warm(v); await ready(v); }
-    };
-    if (!hero || hero.readyState >= 3) start(); else hero.addEventListener('canplay', start, { once: true });
-    addEventListener('scroll', start, { once: true, passive: true });
-    setTimeout(start, 1500);
-  }
+  const pre = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pre.unobserve(e.target); warm(e.target); }), { rootMargin: coarse ? '2400px 0px' : '1600px 0px' });
+  vids.forEach(v => { if (v.hasAttribute('src')) pre.observe(v); });
+  // descarga por adelantado: en cuanto la cabecera se mueve (o al primer scroll) se piden las imágenes y los vídeos que vienen después, en orden, para que ya estén al llegar
+  const hero = document.querySelector('.hero__video,.pj-banner video,.fx-banner video'), saver = navigator.connection && navigator.connection.saveData;
+  const cards = vids.filter(v => v.closest('.card__media')), queue = cards.length ? cards : coarse ? [] : vids.filter(v => v !== hero && v.hasAttribute('src'));
+  const ready = v => new Promise(r => { if (v.readyState >= 3) return r(); v.addEventListener('canplay', r, { once: true }); setTimeout(r, 4000); });
+  let go = false;
+  const start = async () => {
+    if (go || saver) return; go = true;
+    vids.forEach(v => { if (v.dataset.poster) v.poster = v.dataset.poster; });
+    const first = queue.splice(0, coarse || !cards.length ? 2 : 3); first.forEach(warm);
+    document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+    document.querySelectorAll('img-auto-parallax[src]').forEach(i => { new Image().src = i.getAttribute('src'); });
+    await Promise.all(first.map(ready));
+    for (const v of queue) { warm(v); await ready(v); }
+    document.dispatchEvent(new Event('toxo:listo')); // lo de esta página ya está: turno de la vista previa de los demás proyectos
+  };
+  if (!hero || hero.readyState >= 3) start(); else hero.addEventListener('canplay', start, { once: true });
+  addEventListener('scroll', start, { once: true, passive: true });
+  setTimeout(start, 1500);
+
+  // al apuntar a otro proyecto se adelanta su página y la imagen de su cabecera
+  const seen = new Set();
+  const ahead = e => {
+    const l = e.target.closest && e.target.closest('a[href]'); if (!l || saver) return;
+    const h = l.getAttribute('href').split('#')[0]; if (!/^[\w-]+\.html$/.test(h) || seen.has(h) || location.pathname.endsWith('/' + h)) return; seen.add(h);
+    fetch(h).then(r => r.text()).then(t => { const m = t.match(/<section class="pj-banner[\s\S]*?(?:poster|src)="([^"]+\.(?:webp|jpg))"/); if (m) new Image().src = m[1]; }).catch(() => {});
+  };
+  addEventListener('pointerover', ahead, { passive: true }); addEventListener('touchstart', ahead, { passive: true });
   vids.forEach(v => { io.observe(v); v.addEventListener('pause', () => { if (v._vis) setTimeout(() => v.play().catch(() => {}), 200); }); });
   addEventListener('pointerdown', () => vids.forEach(v => v._vis && v.play().catch(() => {})), { once: true });
 

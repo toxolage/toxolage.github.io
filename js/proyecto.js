@@ -26,15 +26,33 @@
     el.addEventListener('mouseleave', () => { el.style.transform = ''; });
   });
 
-  // al pasar por cada proyecto de la lista, su portada animada aparece a la derecha
-  const pv = document.querySelector('.more__preview'), v = pv && pv.querySelector('video');
+  // al pasar por cada proyecto de la lista, su portada animada aparece a la derecha.
+  // cada proyecto tiene su propio vídeo con su imagen puesta, y se descargan antes de llegar: la ventana nunca sale vacía ni con el proyecto anterior
+  const pv = document.querySelector('.more__preview'), old = pv && pv.querySelector('video');
   if (pv && fine) {
-    addEventListener('scroll', () => { pv.classList.remove('on'); v.pause(); }, { passive: true });
-    document.querySelectorAll('.more__list a').forEach(a => {
-      a.addEventListener('mouseenter', () => { if (v.getAttribute('src') !== a.dataset.cover) v.src = a.dataset.cover; v.play().catch(() => {}); pv.classList.add('on'); });
-      a.addEventListener('mouseleave', () => { pv.classList.remove('on'); v.pause(); });
-      a.addEventListener('mousemove', e => { pv.style.top = e.clientY + 'px'; });
+    const links = [...document.querySelectorAll('.more__list a')], box = document.createElement('div'); box.className = 'more__screen';
+    const layers = links.map(a => {
+      const v = document.createElement('video'), img = a.dataset.cover.replace('.mp4', '.webp');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.dataset.manual = ''; v.poster = img; v.src = a.dataset.cover; box.append(v); return v;
     });
+    old.replaceWith(box);
+    let cur = -1, warmed = false;
+    const load = async () => {
+      if (warmed) return; warmed = true;
+      for (const v of layers) { if (v.preload === 'auto') continue; v.preload = 'auto'; await new Promise(r => { if (v.readyState >= 4) return r(); v.addEventListener('canplaythrough', r, { once: true }); setTimeout(r, 3000); }); }
+    };
+    document.addEventListener('toxo:listo', load, { once: true });
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '2500px 0px' }).observe(document.querySelector('.more'));
+    const hide = () => { if (cur < 0) return; layers[cur].pause(); cur = -1; pv.classList.remove('on'); };
+    const show = (i, e) => {
+      const half = pv.offsetHeight / 2; pv.style.top = Math.max(half + 16, Math.min(innerHeight - half - 76, e.clientY)) + 'px'; // siempre entera, sin cortarse arriba ni con la barra de abajo
+      if (i === cur) return;
+      if (cur >= 0) layers[cur].pause();
+      cur = i; layers.forEach((v, n) => v.classList.toggle('on', n === i));
+      const v = layers[i]; v.preload = 'auto'; v.play().catch(() => {}); pv.classList.add('on');
+    };
+    addEventListener('scroll', hide, { passive: true });
+    links.forEach((a, i) => { a.addEventListener('mouseenter', e => show(i, e)); a.addEventListener('mousemove', e => show(i, e)); a.addEventListener('mouseleave', hide); });
   }
 
   // reels: al pulsar uno suena (y se silencian los demás); otra vez, se calla
@@ -170,8 +188,14 @@
   paint('FF16AF', 'actual: #FF16AF'); secs.forEach(s => { s.style.removeProperty('--fxbg'); s.style.removeProperty('--fxfg'); });
 })();
 
-// vídeos partidos en dos trozos (GitHub no deja subir desde la web archivos tan pesados): al acabar uno sigue el otro, en bucle
+// vídeos partidos en trozos (GitHub no deja subir desde la web archivos tan pesados): al acabar uno sigue el otro, en bucle.
+// el trozo siguiente se va descargando un poco antes de que acabe el actual, para que no se note el salto
+const adelantar = (v, next) => { let done = ''; v.addEventListener('timeupdate', () => {
+  const s = next(); if (!s || done === s || !v.duration || v.duration - v.currentTime > 12) return;
+  done = s; const n = document.createElement('video'); n.muted = true; n.preload = 'auto'; n.src = s; v._next = n; }); };
 document.querySelectorAll('video[data-parts]').forEach(v => {
   const parts = v.dataset.parts.split(','); let i = 0;
+  adelantar(v, () => parts[(i + 1) % parts.length]);
   v.addEventListener('ended', () => { i = (i + 1) % parts.length; v.src = parts[i]; v.play().catch(() => {}); });
 });
+(() => { const d = document.getElementById('docv'); if (d) adelantar(d, () => { const m = (d.getAttribute('src') || '').match(/^(.*dhd_)(\d+)\.mp4$/); return m && +m[2] < 21 ? m[1] + (+m[2] + 1) + '.mp4' : ''; }); })();
