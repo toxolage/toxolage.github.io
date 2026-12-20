@@ -29,8 +29,23 @@
   const coarse = matchMedia('(pointer:coarse)').matches; // en móvil los vídeos arrancan al entrar en pantalla (no 400 px antes) y tras un instante, para no decodificar varios a la vez con un scroll rápido
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v._vis = e.isIntersecting; clearTimeout(v._t); if (e.isIntersecting) v._t = setTimeout(() => v._vis && v.play().catch(() => {}), coarse ? 180 : 0); else v.pause(); }), { threshold: .05, rootMargin: coarse ? '0px' : '400px 0px' });
   // un poco antes de que se vean: se pone la imagen de espera y el vídeo empieza a descargarse (sin reproducirse todavía), para que no aparezca un hueco
-  const pre = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target; pre.unobserve(v); if (v.dataset.poster) v.poster = v.dataset.poster; if (v.preload === 'none') v.preload = 'auto'; }), { rootMargin: '900px 0px' });
+  const warm = v => { if (v._warm) return; v._warm = 1; if (v.dataset.poster) v.poster = v.dataset.poster; if (v.preload === 'none') v.preload = 'auto'; };
+  const pre = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pre.unobserve(e.target); warm(e.target); }), { rootMargin: '900px 0px' });
   vids.forEach(v => { if (!v.closest('.reel') && v.hasAttribute('src')) pre.observe(v); });
+  // home: en cuanto la cabecera se mueve (o al primer scroll), se van descargando las portadas de los proyectos: primero la primera fila y luego el resto de una en una
+  const cards = vids.filter(v => v.closest('.card__media')), hero = document.querySelector('.hero__video');
+  if (cards.length) {
+    const ready = v => new Promise(r => { if (v.readyState >= 4) return r(); v.addEventListener('canplaythrough', r, { once: true }); setTimeout(r, 4000); });
+    let go = false;
+    const start = async () => {
+      if (go) return; go = true;
+      const n = coarse ? 2 : 3, first = cards.slice(0, n); first.forEach(warm); await Promise.all(first.map(ready));
+      for (const v of cards.slice(n)) { warm(v); await ready(v); }
+    };
+    if (!hero || hero.readyState >= 3) start(); else hero.addEventListener('canplay', start, { once: true });
+    addEventListener('scroll', start, { once: true, passive: true });
+    setTimeout(start, 1500);
+  }
   vids.forEach(v => { io.observe(v); v.addEventListener('pause', () => { if (v._vis) setTimeout(() => v.play().catch(() => {}), 200); }); });
   addEventListener('pointerdown', () => vids.forEach(v => v._vis && v.play().catch(() => {})), { once: true });
 
