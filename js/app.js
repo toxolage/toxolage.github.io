@@ -36,13 +36,16 @@
   const hero = document.querySelector('.hero__video,.pj-banner video,.fx-banner video'), saver = navigator.connection && navigator.connection.saveData;
   const cards = vids.filter(v => v.closest('.card__media')), queue = cards.length ? cards : coarse ? [] : vids.filter(v => v !== hero && v.hasAttribute('src'));
   const ready = v => new Promise(r => { if (v.readyState >= 3) return r(); v.addEventListener('canplay', r, { once: true }); setTimeout(r, 4000); });
+  // las fotos pesan muy poco: se piden todas nada más abrir, antes que los vídeos, para que nunca se queden esperando detrás de ellos
+  if (!saver) {
+    document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+    document.querySelectorAll('img-auto-parallax[src]').forEach(i => { new Image().src = i.getAttribute('src'); });
+    vids.forEach(v => { if (v.dataset.poster) v.poster = v.dataset.poster; });
+  }
   let go = false;
   const start = async () => {
     if (go || saver) return; go = true;
-    vids.forEach(v => { if (v.dataset.poster) v.poster = v.dataset.poster; });
     const first = queue.splice(0, coarse || !cards.length ? 2 : 3); first.forEach(warm);
-    document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
-    document.querySelectorAll('img-auto-parallax[src]').forEach(i => { new Image().src = i.getAttribute('src'); });
     await Promise.all(first.map(ready));
     for (const v of queue) { warm(v); await ready(v); }
     document.dispatchEvent(new Event('toxo:listo')); // lo de esta página ya está: turno de la vista previa de los demás proyectos
