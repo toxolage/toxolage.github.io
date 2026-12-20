@@ -53,7 +53,9 @@
 .more__list a:hover{color:var(--toxo);padding-left:18px}
 .more__preview{position:fixed;z-index:70;width:260px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(.85);transition:opacity .2s,transform .2s;box-shadow:8px 8px 0 var(--toxo)}
 .more__preview.on{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
-.more__preview video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.more__screen{position:relative;aspect-ratio:4/5;background:var(--ink);overflow:hidden}
+.more__preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0}
+.more__preview video.on{opacity:1}
 .more__foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:8vh}
 .more__foot .to-top{margin:0}
 @media (max-width:860px),(orientation:portrait) and (min-width:861px) and (max-width:1100px){.more__list a{grid-template-columns:40px 1fr}.more__list em{grid-column:2}.more__preview{display:none}}
