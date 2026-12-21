@@ -63,7 +63,9 @@
   };
   addEventListener('pointerover', ahead, { passive: true }); addEventListener('touchstart', ahead, { passive: true });
   vids.forEach(v => { io.observe(v); v.addEventListener('pause', () => { if (v._vis) setTimeout(() => v.play().catch(() => {}), 200); }); });
-  addEventListener('pointerdown', () => vids.forEach(v => v._vis && v.play().catch(() => {})), { once: true });
+  // si el móvil frena los vídeos (ahorro de batería), arrancan con cualquier toque, no solo con el primero
+  const kick = () => vids.forEach(v => v._vis && v.paused && v.play().catch(() => {}));
+  addEventListener('pointerdown', kick, { passive: true }); addEventListener('touchend', kick, { passive: true });
 
   // Sobre mí: el scroll vertical mueve el collage en horizontal (ordenador y móvil)
   const hz = document.querySelector('.hz'), track = document.querySelector('.hz__track'), sticky = document.querySelector('.hz__sticky');
